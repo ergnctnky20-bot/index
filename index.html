@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 Saatlik Esnek Çalışma Planı (Profesyonel Tasarım)</title>
+    <style>
+        /* Sade ve Profesyonel Tema Renkleri */
+        :root {
+            --bg-color: #f7f9fb; /* Çok Açık Gri Mavi */
+            --container-bg: #ffffff;
+            --header-color: #e9ecef; /* Başlık Arka Planı */
+            --text-color: #343a40; /* Koyu Gri Metin */
+            --primary-color: #007bff; /* Ana Mavi */
+            --secondary-color: #6c757d; /* İkincil Gri */
+            --border-color: #dee2e6;
+            --shadow-color: rgba(0, 0, 0, 0.05);
+            --hour-color: #343a40; 
+            --method-bg: #f8f9fa; /* Metotlar Arka Planı */
+            --method-color: #007bff; /* Metot Başlık Rengi */
+            --add-button-color: #28a745; /* Yeşil (Success) */
+            --reset-button-color: #dc3545; /* Kırmızı (Danger) */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 2em;
+        }
+        
+        .subtitle {
+            font-size: 0.9em;
+            color: var(--secondary-color);
+        }
+
+        /* YATAY KAYDIRMA VE TABLO YAPISI */
+        .table-container {
+            overflow-x: auto; 
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1000px; 
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.9em;
+        }
+
+        th {
+            background-color: var(--header-color);
+            color: var(--hour-color);
+            font-weight: 600;
+            padding: 10px 8px;
+            border-bottom: 2px solid var(--primary-color);
+            border-right: 1px solid var(--border-color);
+            white-space: nowrap; 
+            text-align: center;
+        }
+
+        td {
+             padding: 0;
+             border-bottom: 1px solid var(--border-color);
+             border-right: 1px solid var(--border-color);
+             height: 55px; /* Daha fazla dikey sığması için yükseklik düşürüldü */
+             vertical-align: top;
+        }
+        
+        /* SAAT SÜTUNU (Sticky) */
+        td:first-child {
+            background-color: #f8f9fa; /* Daha sade renk */
+            border-right: 2px solid var(--border-color);
+            position: sticky; 
+            left: 0;
+            z-index: 10;
+        }
+
+        /* TEXTAREA STİLLERİ */
+        .plan-textarea, .hour-textarea {
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            border: none;
+            padding: 5px 5px; /* Padding ayarı düşürüldü */
+            text-align: center;
+            font-family: inherit;
+            font-size: 0.85em; /* Yazı boyutu hafif küçültüldü */
+            background-color: transparent;
+            resize: none; 
+            overflow: auto; 
+        }
+        
+        .hour-textarea {
+            font-weight: bold;
+            color: var(--hour-color);
+        }
+        
+        .plan-textarea:focus, .hour-textarea:focus {
+            outline: 2px solid var(--primary-color);
+            background-color: #e9f0ff;
+        }
+
+        /* HAFTA SONU VURGUSU */
+        .weekend-cell {
+            background-color: #fff0f0; /* Soft Kırmızımsı */
+        }
+
+        /* BUTONLAR */
+        .add-row-button, .reset-button {
+            border: none;
+            padding: 10px 20px;
+            margin-top: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .add-row-button {
+            background-color: var(--add-button-color);
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .reset-button {
+            background-color: var(--reset-button-color);
+            color: white;
+            margin-top: 25px;
+        }
+
+        /* TEKNİK SÖZLÜĞÜ (ACCORDION) STİLİ */
+        .tech-dictionary {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: var(--method-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .tech-dictionary h2 {
+            color: var(--method-color);
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .method-header {
+            background-color: #f0f3f6;
+            color: var(--text-color);
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            margin-bottom: -1px;
+        }
+        
+        .method-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+            padding: 0 15px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-top: none;
+        }
+        
+        .method-item.open .method-content {
+            max-height: 500px; 
+            padding: 15px;
+            padding-top: 10px;
+        }
+
+        .toggle-icon {
+            font-size: 1.2em;
+            transition: transform 0.3s;
+        }
+
+        .method-item.open .toggle-icon {
+            transform: rotate(90deg);
+            color: var(--primary-color);
+        }
+        
+        .method-content p {
+            margin: 0;
+            padding: 5px 0;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        #message {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: var(--add-button-color);
+            border-radius: 4px;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🗓️ 24 SAAT DETAYLI ÇALIŞMA TAKVİMİ</h1>
+        <p class="subtitle">Saat dilimlerini (satırları) kendinize göre düzenleyin veya yeni satır ekleyin.</p>
+    </header>
+
+    <div id="message" style="display: none;"></div>
+    
+    <button class="add-row-button" onclick="addRow()">➕ YENİ SAAT DİLİMİ EKLE</button>
+
+    <div class="table-container">
+        <table id="planTable">
+            <thead>
+                <tr>
+                    <th>SAAT DİLİMİ</th>
+                    <th>Pazartesi</th>
+                    <th>Salı</th>
+                    <th>Çarşamba</th>
+                    <th>Perşembe</th>
+                    <th>Cuma</th>
+                    <th>Cumartesi</th>
+                    <th>Pazar</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+    
+    <div class="tech-dictionary">
+        <h2>📚 ÖĞRENME TEKNİKLERİ VE AÇIKLAMALARI</h2>
+        
+        <div id="method-accordion">
+            </div>
+    </div>
+    
+    <button class="reset-button" onclick="resetPlan()">TÜM PLANI SIFIRLA</button>
+</div>
+
+<script>
+    const STORAGE_KEY = 'calisma24SaatV4'; 
+    const messageElement = document.getElementById('message');
+    const days = [0, 1, 2, 3, 4, 5, 6]; 
+    let numRows = 24; 
+    const planTableBody = document.querySelector('#planTable tbody');
+    const methodAccordion = document.getElementById('method-accordion');
+    
+    // --- ÖĞRENME METOTLARI VE AÇIKLAMALARI ---
+    const methods = [
+        { name: 'FEYNMAN TAKTİĞİ (PARÇALAMA)', desc: 'Öğrendiğin konuyu, sanki 5 yaşındaki birine anlatıyormuş gibi en sade dille açıkla.' },
+        { name: 'GÖRSELLEŞTİRME', desc: 'Konu başlıklarını, formülleri ya da kavramları zihninde resimler, şekillerle bağdaştır.' },
+        { name: 'ÖNGÖRME (GENEL KURAL)', desc: 'Bir konuyu bitirdikten sonra, o konunun temel prensibini kendi kelimelerinle özetle.' },
+        { name: 'ZİHİN HARİTALARI (Mind Mapping)', desc: 'Ana konuyu ortaya yaz, kollarına ana başlıkları, onlardan çıkan ince kollara ise alt detayları yaz.' },
+        { name: 'DEFTERE KİLİT NOT', desc: 'Çalıştığın konuyu kapattıktan sonra, geri dönüp bakmadan sadece **en önemli 3-5 anahtar bilgiyi** kendi el yazınla temiz bir deftere yaz.' },
+        { name: 'Hata Öngörüsü / Problem Çözme', desc: 'Bir problem çözmeden önce, "Burada hangi hatayı yaparım?" diye düşünerek **hatayı tahmin et**.' },
+        { name: 'Pratikle Öğrenme / Uygulama', desc: 'Konu çalışmasını bitir. Ardından konunun teorik bilgisine bakmadan sadece **en zorlayıcı** ve **farklı tiplerdeki** soruları çöz.' },
+        { name: 'Tekrar / Kalıcılık (Aralıklı Tekrar)', desc: 'Bir bilgiyi **tekrar etme aralığını** zamanla açarak (1 gün, 3 gün, 1 hafta sonra) hafızanı zorla.' }
+    ];
+
+    let inputElements = []; 
+
+    // Satır oluşturma fonksiyonu
+    function createRow(rowIndex, isNew = false) {
+        const tr = document.createElement('tr');
+        
+        // Saat Sütunu (Textarea)
+        const tdHour = document.createElement('td');
+        const hourPlaceholder = isNew ? 'Örn: 17:30-18:00 (Yeni Saat)' : (rowIndex < 10 ? `0${rowIndex}:00` : `${rowIndex}:00`);
+        tdHour.innerHTML = `<textarea class="hour-textarea" id="hour-${rowIndex}" placeholder="${hourPlaceholder}"></textarea>`;
+        tr.appendChild(tdHour);
+        
+        // Gün Sütunları
+        for (let j = 0; j < days.length; j++) {
+            const tdDay = document.createElement('td');
+            const cellId = `plan-${rowIndex}-${j}`;
+            const isWeekend = j >= 5;
+
+            if (isWeekend) {
+                tdDay.classList.add('weekend-cell');
+            }
+
+            const planPlaceholder = isNew ? 'Aktivite Adı' : (rowIndex >= 8 && rowIndex <= 18 ? 'Çalışma / Ders' : 'Uyku / Serbest');
+            tdDay.innerHTML = `<textarea class="plan-textarea" id="${cellId}" placeholder="${planPlaceholder}"></textarea>`;
+            tr.appendChild(tdDay);
+        }
+        return tr;
+    }
+
+    // Tabloyu başlangıçta oluştur
+    function initializeTable() {
+        for (let i = 0; i < numRows; i++) {
+            planTableBody.appendChild(createRow(i));
+        }
+        updateInputElements();
+    }
+
+    // Yeni satır ekleme fonksiyonu
+    function addRow() {
+        const newRowIndex = numRows;
+        numRows++; 
+        const newRow = createRow(newRowIndex, true);
+        planTableBody.appendChild(newRow);
+        updateInputElements(); 
+        loadPlan(); 
+        showMessage("Yeni saat dilimi eklendi!", 'success');
+    }
+
+    // Input Element listesini güncelle ve Event Listener ekle/yenile
+    function updateInputElements() {
+        // Eski event listener'ları temizle ve inputları yeniden seç
+        document.querySelectorAll('.plan-textarea, .hour-textarea').forEach(input => {
+            input.removeEventListener('input', savePlan);
+            input.removeEventListener('blur', savePlan);
+        });
+        
+        inputElements = document.querySelectorAll('.plan-textarea, .hour-textarea');
+
+        // Yeniden event listener ekle
+        inputElements.forEach(input => {
+            input.addEventListener('input', savePlan);
+            input.addEventListener('blur', savePlan); 
+        });
+    }
+
+    // --- TEKNİK ACCORDION OLUŞTURMA ---
+    function initializeMethodAccordion() {
+        methods.forEach((method, index) => {
+            const item = document.createElement('div');
+            item.className = 'method-item';
+            
+            const header = document.createElement('div');
+            header.className = 'method-header';
+            header.innerHTML = `<span>${method.name}</span><span class="toggle-icon">></span>`;
+            header.onclick = function() { toggleMethodAccordion(item); };
+            item.appendChild(header);
+
+            const content = document.createElement('div');
+            content.className = 'method-content';
+            content.innerHTML = `<p>${method.desc}</p>`;
+            item.appendChild(content);
+
+            methodAccordion.appendChild(item);
+        });
+    }
+
+    // --- GENEL FONKSİYONLAR ---
+    function toggleMethodAccordion(itemElement) {
+        const isOpen = itemElement.classList.contains('open');
+        document.querySelectorAll('.method-item.open').forEach(item => {
+            if (item !== itemElement) item.classList.remove('open');
+        });
+        if (!isOpen) itemElement.classList.add('open');
+        else itemElement.classList.remove('open');
+    }
+
+    function loadPlan() {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+        if (savedData) {
+            const data = JSON.parse(savedData);
+            
+            // Satır sayısını kayıtlı veriye göre ayarla
+            const maxRowIndex = Object.keys(data)
+                .map(id => parseInt(id.split('-')[1]))
+                .reduce((max, current) => Math.max(max, current), -1);
+
+            if (maxRowIndex + 1 > numRows) {
+                numRows = maxRowIndex + 1;
+                planTableBody.innerHTML = ''; 
+                for (let i = 0; i < numRows; i++) {
+                    planTableBody.appendChild(createRow(i));
+                }
+                updateInputElements(); // Yeni oluşturulan inputları yakala
+            }
+
+            // Verileri inputlara yükle
+            inputElements.forEach(input => {
+                if (data[input.id] !== undefined) {
+                    input.value = data[input.id];
+                }
+            });
+            showMessage("Plan yüklendi! Kaldığın yerden devam.", 'success');
+        }
+    }
+    
+    function savePlan() {
+        const data = {};
+        inputElements.forEach(input => {
+            if (input.id) {
+                 data[input.id] = input.value;
+            }
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+    
+    function showMessage(msg, type) {
+        messageElement.textContent = msg;
+        messageElement.style.display = 'block';
+        if (type === 'success') {
+             messageElement.style.backgroundColor = 'var(--add-button-color)';
+        } else if (type === 'info') {
+             messageElement.style.backgroundColor = 'var(--header-color)';
+             messageElement.style.color = 'var(--text-color)';
+        }
+        setTimeout(() => {
+            messageElement.style.display = 'none';
+        }, 3000);
+    }
+    
+    function resetPlan() {
+        if (confirm("Tüm programı SIFIRLADIN! Saatler dahil tüm veriler silinecek.")) {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload(); 
+        }
+    }
+
+    // Başlatma fonksiyonları
+    initializeTable();
+    initializeMethodAccordion();
+    window.onload = loadPlan;
+</script>
+
+</body>
+</html>
